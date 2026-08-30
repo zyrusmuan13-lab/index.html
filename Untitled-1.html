@@ -1,0 +1,552 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>For My Baby 💚</title>
+
+    <style>
+        body {
+            background-color: rgb(27, 121, 209);
+            margin: 0;
+            font-family: Arial, sans-serif;
+            overflow-x: hidden;
+        }
+
+        h1 {
+            color: rgb(255, 252, 248);
+            border: 15px ridge #00eb4e;
+            border-radius: 10px;
+            background-color: #00eb4e;
+            padding: 10px 20px;
+            display: inline-block;
+        }
+
+        .container {
+            text-align: center;
+            position: relative;
+            z-index: 5;
+        }
+
+        /* MAIN LOVE LETTER */
+        .card {
+            display: inline-block;
+            width: 400px;
+            min-height: 300px;
+            margin: 20px;
+            padding: 20px;
+            background-color: #00eb4e;
+            border: 15px ridge #00eb4e;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .card h2 {
+            color: white;
+            font-size: 25px;
+            margin: 10px 0;
+        }
+
+        .card h3 {
+            font-size: 30px;
+            color: white;
+            padding: 0 10px;
+        }
+
+        /* =========================
+           HEART PHOTO COLLAGE
+        ========================= */
+
+        .photo-heart {
+            position: relative;
+            width: 700px;
+            height: 600px;
+            margin: 20px auto;
+        }
+
+        .photo {
+            position: absolute;
+            width: 130px;
+            height: 130px;
+            object-fit: cover;
+            border: 8px solid white;
+            border-radius: 10px;
+            box-shadow: 0 5px 12px rgba(0, 0, 0, 0.3);
+            transition: 0.3s;
+            z-index: 3;
+            cursor: pointer;
+        }
+
+        .photo:hover {
+            transform: scale(1.1) rotate(0deg);
+            z-index: 10;
+        }
+
+        .photo1 {
+            top: 20px;
+            left: 170px;
+            transform: rotate(-10deg);
+        }
+
+        .photo2 {
+            top: 20px;
+            right: 170px;
+            transform: rotate(10deg);
+        }
+
+        .photo3 {
+            top: 150px;
+            left: 70px;
+            transform: rotate(-8deg);
+        }
+
+        .photo4 {
+            top: 150px;
+            right: 70px;
+            transform: rotate(8deg);
+        }
+
+        .photo5 {
+            top: 300px;
+            left: 130px;
+            transform: rotate(-7deg);
+        }
+
+        .photo6 {
+            top: 300px;
+            right: 130px;
+            transform: rotate(7deg);
+        }
+
+        .photo7 {
+            top: 430px;
+            left: 285px;
+            transform: rotate(-5deg);
+        }
+
+        /* =========================
+           IMAGE POPUP
+        ========================= */
+
+        .lightbox {
+            display: none;
+            position: fixed;
+            z-index: 100;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.85);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .lightbox img {
+            max-width: 85%;
+            max-height: 85%;
+            border: 8px solid white;
+            border-radius: 10px;
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.4);
+        }
+
+        .close {
+            position: absolute;
+            top: 20px;
+            right: 35px;
+            color: white;
+            font-size: 45px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* =========================
+           OUR MEMORIES
+        ========================= */
+
+        .photobooth-section {
+            width: 600px;
+            margin: 80px auto 0;
+            padding: 30px;
+            text-align: center;
+
+            background-color: rgba(0, 235, 78, 0.25);
+
+            border: 12px ridge #00eb4e;
+            border-radius: 15px;
+
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.25);
+        }
+
+        .photobooth-title {
+            color: white;
+            font-size: 30px;
+            margin-bottom: 25px;
+
+            border: 6px ridge white;
+            background-color: #00eb4e;
+            border-radius: 10px;
+
+            padding: 10px;
+            display: inline-block;
+        }
+
+        .photobooth {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .booth-photo {
+            width: 180px;
+            height: 230px;
+            object-fit: cover;
+
+            background-color: white;
+
+            padding: 10px 10px 35px 10px;
+
+            border: 4px solid white;
+
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.35);
+
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+        .booth-photo:first-child {
+            transform: rotate(-5deg);
+        }
+
+        .booth-photo:last-child {
+            transform: rotate(5deg);
+        }
+
+        .booth-photo:hover {
+            transform: scale(1.08) rotate(0deg);
+        }
+
+        /* =========================
+           RED SPIDER LILY
+        ========================= */
+
+        .flower-section {
+            width: 600px;
+            margin: 70px auto 40px;
+            padding: 25px;
+
+            text-align: center;
+
+            background-color: rgba(0, 235, 78, 0.25);
+
+            border: 12px ridge #00eb4e;
+            border-radius: 15px;
+
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.25);
+        }
+
+        .flower-title {
+            color: white;
+            font-size: 25px;
+
+            border: 6px ridge white;
+            border-radius: 10px;
+            background-color: #00eb4e;
+
+            padding: 10px;
+            display: inline-block;
+        }
+
+        .spider-lily {
+            width: 300px;
+            height: 300px;
+            margin: auto;
+            display: block;
+        }
+
+        /* =========================
+           FLOATING HEARTS
+        ========================= */
+
+        .heart {
+            position: fixed;
+            color: #ff6b81;
+            font-size: 70px;
+            animation: float 5s linear infinite;
+            opacity: 0.8;
+            z-index: 1;
+        }
+
+        .heart:nth-of-type(1) {
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .heart:nth-of-type(2) {
+            left: 30%;
+            animation-delay: 2s;
+        }
+
+        .heart:nth-of-type(3) {
+            left: 70%;
+            animation-delay: 1s;
+        }
+
+        .heart:nth-of-type(4) {
+            left: 90%;
+            animation-delay: 3s;
+        }
+
+        @keyframes float {
+            0% {
+                bottom: -100px;
+                transform: translateX(0);
+            }
+
+            100% {
+                bottom: 110%;
+                transform: translateX(40px);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<center>
+
+    <h1>FOR MY BABYY 💚</h1>
+
+    <!-- FLOATING HEARTS -->
+
+    <div class="heart">💚</div>
+    <div class="heart">💚</div>
+    <div class="heart">💚</div>
+    <div class="heart">💚</div>
+
+
+    <!-- =========================
+         HEART PHOTO COLLAGE
+    ========================== -->
+
+    <div class="photo-heart">
+
+        <!-- ALL 7 PHOTOS ARE CLICKABLE -->
+
+        <img src="2a862085-da89-4c1b-ad76-b4690549b825.jpg"
+             class="photo photo1"
+             onclick="openImage(this.src)">
+
+        <img src="7f4660ad-c568-4e74-9ae5-0b3c64ae2376.jpg"
+             class="photo photo2"
+             onclick="openImage(this.src)">
+
+        <img src="b1c34e16-c2dd-44e7-a198-3ada5eeb4ba4.jpg"
+             class="photo photo3"
+             onclick="openImage(this.src)">
+
+        <img src="cf84f43c-6598-48d5-8849-20a5c990d6b9.jpg"
+             class="photo photo4"
+             onclick="openImage(this.src)">
+
+        <img src="cafbc800-33bc-4e55-b2f9-c9004a4dd7e8.jpg"
+             class="photo photo5"
+             onclick="openImage(this.src)">
+
+        <img src="90dfbc8b-6785-4669-bbcf-307271022b9c.jpg"
+             class="photo photo6"
+             onclick="openImage(this.src)">
+
+        <img src="09030fce-d384-4902-bda0-78e4303c0a98.jpg"
+             class="photo photo7"
+             onclick="openImage(this.src)">
+
+
+        <!-- LOVE LETTER -->
+
+        <div class="container">
+
+            <div class="card">
+
+                <h2>1000 REASONS WHY I LOVE YOU</h2>
+
+                <h3>
+                    1-1000.<br>
+                    You and only you 💚
+                </h3>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         IMAGE POPUP
+    ========================== -->
+
+    <div class="lightbox" id="lightbox">
+
+        <span class="close" onclick="closeImage()">&times;</span>
+
+        <img id="largeImage">
+
+    </div>
+
+
+    <!-- =========================
+         OUR MEMORIES
+    ========================== -->
+
+    <div class="photobooth-section">
+
+        <div class="photobooth-title">
+            📸 OUR LITTLE MEMORIES 💚
+        </div>
+
+        <div class="photobooth">
+
+            <img src="787097027_2400002177076253_6119533219212518925_n.jpg"
+                 class="booth-photo"
+                 onclick="openImage(this.src)">
+
+            <img src="788859872_1395441342554668_5518752999538808144_n.jpg"
+                 class="booth-photo"
+                 onclick="openImage(this.src)">
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         RED SPIDER LILY
+    ========================== -->
+
+    <div class="flower-section">
+
+        <div class="flower-title">
+            🌹 FOR YOUU3U 💚
+        </div>
+
+        <svg class="spider-lily"
+             viewBox="0 0 300 300"
+             xmlns="http://www.w3.org/2000/svg">
+
+            <!-- STEM -->
+
+            <path d="M150 290 C145 240 155 210 150 170"
+                  stroke="#3c7a3c"
+                  stroke-width="6"
+                  fill="none"/>
+
+
+            <!-- FLOWER CENTER -->
+
+            <circle cx="150"
+                    cy="120"
+                    r="10"
+                    fill="#8b0000"/>
+
+
+            <!-- RED PETALS -->
+
+            <g fill="none"
+               stroke="#d40000"
+               stroke-width="7"
+               stroke-linecap="round">
+
+                <path d="M150 120 C110 100 75 105 45 80"/>
+                <path d="M150 120 C105 125 65 145 35 130"/>
+                <path d="M150 120 C110 145 80 180 45 175"/>
+                <path d="M150 120 C130 80 125 45 100 25"/>
+                <path d="M150 120 C145 75 160 40 150 15"/>
+                <path d="M150 120 C170 75 195 45 205 25"/>
+                <path d="M150 120 C190 85 225 80 255 55"/>
+                <path d="M150 120 C200 110 245 115 275 100"/>
+                <path d="M150 120 C200 135 240 160 270 150"/>
+                <path d="M150 120 C190 150 215 185 250 190"/>
+
+            </g>
+
+
+            <!-- SPIDER CURLS -->
+
+            <g fill="none"
+               stroke="#ff3333"
+               stroke-width="3">
+
+                <path d="M150 120 C115 90 80 70 55 45"/>
+                <path d="M150 120 C100 110 70 95 40 75"/>
+                <path d="M150 120 C110 135 75 155 55 180"/>
+                <path d="M150 120 C135 80 120 55 115 25"/>
+                <path d="M150 120 C160 75 180 50 190 20"/>
+                <path d="M150 120 C190 95 225 75 250 40"/>
+                <path d="M150 120 C200 125 240 130 280 125"/>
+                <path d="M150 120 C195 145 230 175 260 210"/>
+
+            </g>
+
+
+            <!-- STAMENS -->
+
+            <g stroke="#ff4d4d"
+               stroke-width="2">
+
+                <path d="M150 120 C125 80 90 60 70 50"/>
+                <path d="M150 120 C140 70 130 45 125 30"/>
+                <path d="M150 120 C165 70 180 45 200 35"/>
+                <path d="M150 120 C185 90 220 75 245 65"/>
+
+            </g>
+
+        </svg>
+
+        <p style="color:white; font-size:18px;">
+            BAI NA BAI 💚
+        </p>
+
+    </div>
+
+</center>
+
+
+<!-- =========================
+     JAVASCRIPT
+========================= -->
+
+<script>
+
+    function openImage(imageSource) {
+
+        document.getElementById("lightbox").style.display = "flex";
+
+        document.getElementById("largeImage").src = imageSource;
+
+    }
+
+
+    function closeImage() {
+
+        document.getElementById("lightbox").style.display = "none";
+
+    }
+
+
+    /* CLICK OUTSIDE IMAGE TO CLOSE */
+
+    document.getElementById("lightbox").addEventListener("click", function(event) {
+
+        if (event.target === this) {
+
+            closeImage();
+
+        }
+
+    });
+
+</script>
+
+</body>
+</html>
